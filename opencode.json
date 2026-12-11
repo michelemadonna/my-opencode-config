@@ -84,8 +84,24 @@
     }
   },
   "agents": {
+    "default_agent": "orchestrator",
     "title": {
       "model": "{env:OC_TITLE_MODEL}"
+    },
+    "plan": {
+      "model": "{env:OC_PLAN_MODEL}"
+    },
+    "build": {
+        "model": "{env:OC_BUILD_MODEL}"
+    },
+    "title": {
+        "model": "{env:OC_TITLE_MODEL}"
+    },
+    "compaction": {
+        "model": "{env:OC_COMPACTION_MODEL}"
+    },
+    "summary": {
+        "model": "{env:OC_SUMMARY_MODEL}"
     }
   }
 }

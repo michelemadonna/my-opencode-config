@@ -20,14 +20,89 @@ oc() {
   [[ $profile == free ]] && memory=free
   [[ $profile == cybersec ]] && memory=cybersec
   local title=openai/gpt-6-luna
-  [[ $profile == free ]] && title=openrouter/nvidia/nemotron-3.5-lightning:free
+ local plan_model build_model title_model
+local compaction_model summary_model
+
+local model_free="openrouter/nvidia/nemotron-3.5-lightning:free"
+local model_flash="openrouter/deepseek/deepseek-v4.1-flash-1017"
+local model_pro="openrouter/deepseek/deepseek-v4-pro-0813"
+
+local model_luna="openai/gpt-6-luna"
+local model_terra="openai/gpt-6.1-terra"
+local model_sol="openai/gpt-6.2-sol"
+
+case "$profile" in
+    free)
+        plan_model="$model_free"
+        build_model="$model_free"
+        title_model="$model_free"
+        compaction_model="$model_free"
+        summary_model="$model_free"
+        ;;
+
+    economy)
+        plan_model="$model_pro"
+        build_model="$model_flash"
+        title_model="$model_luna"
+        compaction_model="$model_flash"
+        summary_model="$model_flash"
+        ;;
+
+    code)
+        plan_model="${model_terra}#high"
+        build_model="${model_luna}#high"
+        title_model="$model_luna"
+        compaction_model="$model_luna"
+        summary_model="$model_luna"
+        ;;
+
+    cybersec)
+        plan_model="${model_sol}#high"
+        build_model="${model_terra}#high"
+        title_model="$model_luna"
+        compaction_model="${model_terra}#medium"
+        summary_model="$model_luna"
+        ;;
+esac
   # Native credentials are shared. Do not run different accounts concurrently.
   command opencode auth switch openrouter "$account" || return 1
+
+  local -a oc_args
+
+  case "${1:-}" in
+      serve|web|service|auth|stats|models|plugin|session)
+          oc_args=("$@")
+          ;;
+      run)
+          shift
+          oc_args=(run --standalone "$@")
+          ;;
+      *)
+          oc_args=(--standalone "$@")
+          ;;
+  esac
+
   print -u2 "OpenCode profile: $profile ($account)"
-    MEMPALACE_CONFIG_DIR="$HOME/.local/share/mempalace/$memory" OC_TITLE_MODEL="$title" \
-    OPENCODE_ENABLE_EXA=1 OPENCODE_CONFIG_DIR="$dir" OPENCODE_CONFIG="$dir/opencode.json" \
-    OPENCODE_DISABLE_PROJECT_CONFIG=1 OH_MY_OPENCODE_SLIM_PRESET="$profile" \
-    command opencode --standalone "$@"
+  echo "Plan Model: $plan_model"
+  echo "Build Model: $build_model"
+  echo "Title Model: $title_model"
+  echo "Compaction Model: $compaction_model"
+  echo "Summary Model: $summary_model"
+
+    DOTSH_AGENT=1 \
+    MEMPALACE_CONFIG_DIR="$HOME/.local/share/mempalace/$memory" \
+    OC_PLAN_MODEL="$plan_model" \
+    OC_BUILD_MODEL="$build_model" \
+    OC_TITLE_MODEL="$title_model" \
+    OC_COMPACTION_MODEL="$compaction_model" \
+    OC_SUMMARY_MODEL="$summary_model" \
+    OPENCODE_ENABLE_EXA=1 \
+    OPENCODE_CONFIG_DIR="$dir" \
+    OPENCODE_CONFIG="$dir/opencode.json" \
+    OPENCODE_DISABLE_PROJECT_CONFIG=1 \
+    OH_MY_OPENCODE_SLIM_PRESET="$profile" \
+    OPENCODE_PASSWORD='oc123' \
+    command opencode "${oc_args[@]}"
 }
 alias oc-free='oc free'
 alias oc-eco='oc economy'

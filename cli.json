@@ -2,9 +2,20 @@
   "$schema": "https://opencode.ai/v2/cli.json",
   "animations": true,
   "session": {
-    "scrollbar": true
+    "scrollbar": true,
+    "permissions": "autoaccept"
   },
   "tabs": {
     "mode": "auto"
+  },
+  "prompt": {
+    "image_preview": true
+  },
+  "attention": {
+    "notifications": true,
+    "sound": true
+  },
+  "theme": {
+    "name": "opencode"
   }
 }

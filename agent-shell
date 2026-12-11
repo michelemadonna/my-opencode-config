@@ -1,0 +1,13 @@
+#!/bin/sh
+
+exec env -i \
+    HOME="$HOME" \
+    USER="$(id -un)" \
+    LOGNAME="$(id -un)" \
+    SHELL="/bin/zsh" \
+    TERM="${TERM:-xterm-256color}" \
+    PATH="/usr/bin:/bin:/usr/sbin:/sbin" \
+    DOTSH_AGENT=1 \
+    /bin/zsh -l -i "$@"
+    
+source launcher.zsh
