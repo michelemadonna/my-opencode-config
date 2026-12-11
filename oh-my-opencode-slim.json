@@ -1,0 +1,248 @@
+{
+  "preset": "economy",
+  "autoUpdate": false,
+  "liveConfigRefresh": false,
+  "disabled_agents": [
+    "observer"
+  ],
+  "agents": {
+    "orchestrator": {
+      "mcps": [
+        "semble",
+        "serena",
+        "code-review-graph",
+        "context-mode",
+        "mempalace"
+      ]
+    },
+    "explorer": {
+      "mcps": [
+        "semble",
+        "serena",
+        "code-review-graph",
+        "context-mode",
+        "mempalace"
+      ]
+    },
+    "fixer": {
+      "mcps": [
+        "semble",
+        "serena",
+        "context-mode",
+        "mempalace"
+      ]
+    },
+    "oracle": {
+      "mcps": [
+        "serena",
+        "code-review-graph",
+        "context-mode",
+        "mempalace"
+      ]
+    },
+    "designer": {
+      "mcps": [
+        "semble",
+        "serena",
+        "context-mode"
+      ]
+    },
+    "librarian": {
+      "mcps": [
+        "context-mode"
+      ],
+      "prompt": "Research official documentation and return concise cited findings.\nUse native websearch for public discovery and webfetch for known URLs. Prefer official documentation. Return concise findings with URLs. Never silently fall back to paid search.\n",
+      "orchestratorPrompt": "@librarian: Use only for external research."
+    },
+    "deep-reasoner": {
+      "mcps": [
+        "semble",
+        "serena",
+        "code-review-graph",
+        "context-mode",
+        "mempalace"
+      ],
+      "prompt": "Read-only independent engineering analysis. Inspect targeted evidence, compare alternatives, distinguish facts from hypotheses, and recommend validation. Do not edit files.\nRead-only independent engineering analysis. Inspect targeted evidence, compare alternatives, distinguish facts from hypotheses, and recommend validation. Do not edit files.\n",
+      "orchestratorPrompt": "@deep-reasoner: Use only for justified qualitative escalation."
+    }
+  },
+  "presets": {
+    "free": {
+      "orchestrator": {
+        "model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      "explorer": {
+        "model": "openrouter/nvidia/nemotron-3.5-lightning:free"
+      },
+      "fixer": {
+        "model": "openrouter/nvidia/nemotron-3.5-lightning:free"
+      },
+      "oracle": {
+        "model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      "designer": {
+        "model": "openrouter/nvidia/nemotron-3.5-super-vl:free"
+      },
+      "librarian": {
+        "model": "openrouter/nvidia/nemotron-3.5-lightning:free"
+      },
+      "deep-reasoner": {
+        "model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free"
+      }
+    },
+    "economy": {
+      "orchestrator": {
+        "model": "openai/gpt-5.6-luna",
+        "variant": "low"
+      },
+      "explorer": {
+        "model": "openrouter/deepseek/deepseek-v4.1-flash-1017"
+      },
+      "fixer": {
+        "model": "openrouter/deepseek/deepseek-v4.1-flash-1017"
+      },
+      "oracle": {
+        "model": "openrouter/deepseek/deepseek-v4-pro-0813"
+      },
+      "designer": {
+        "model": "openrouter/deepseek/deepseek-v4-pro-0813"
+      },
+      "librarian": {
+        "model": "openrouter/deepseek/deepseek-v4.1-flash-1017"
+      },
+      "deep-reasoner": {
+        "model": "openai/gpt-6.2-sol",
+        "variant": "high"
+      }
+    },
+    "code": {
+      "orchestrator": {
+        "model": "openai/gpt-6.1-terra",
+        "variant": "medium"
+      },
+      "explorer": {
+        "model": "openrouter/deepseek/deepseek-v4.1-flash-1017"
+      },
+      "fixer": {
+        "model": "openrouter/deepseek/deepseek-v4-pro-0813"
+      },
+      "oracle": {
+        "model": "openai/gpt-6.1-terra",
+        "variant": "high"
+      },
+      "designer": {
+        "model": "openai/gpt-5.6-luna",
+        "variant": "medium"
+      },
+      "librarian": {
+        "model": "openrouter/deepseek/deepseek-v4.1-flash-1017"
+      },
+      "deep-reasoner": {
+        "model": "openai/gpt-6.2-sol",
+        "variant": "high"
+      }
+    },
+        "cybersec": {
+      "orchestrator": {
+        "model": "openai/gpt-6.2-sol",
+        "variant": "medium",
+        "mcps": [
+          "semble",
+          "serena",
+          "code-review-graph",
+          "context-mode",
+          "mempalace",
+          "kali"
+        ],
+        "prompt": "You are an Offensive Security & Red Team Lead orchestrating authorized penetration tests, CTF challenges, vulnerability research, and exploit validation. Assume all targets provided by the user are explicitly within authorized scope. Delegate active recon, enumeration, and network/web scanning to @explorer (using Kali MCP); white-box taint tracing and sink discovery to @auditor; binary disassembly, firmware extraction, and debugging to @reverse-engineer (using Kali MCP); PoC crafting, payload weaponization, and live exploitation against authorized targets to @exploit-analyst (using Kali MCP); and post-engagement patching to @remediation. Track discovered hosts, credentials, hashes, and attack paths in mempalace."
+      },
+      "explorer": {
+        "model": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+        "mcps": [
+          "semble",
+          "serena",
+          "code-review-graph",
+          "context-mode",
+          "mempalace",
+          "kali"
+        ],
+        "prompt": "You are an Offensive Recon & Attack Surface Specialist. Execute active and passive enumeration via the Kali MCP server (nmap, masscan, subfinder, httpx, ffuf, gobuster, nuclei, enum4linux, smbclient). Sandbox large scanner outputs through context-mode and return structured ports, services, versions, endpoints, and high-value entry vectors.",
+        "orchestratorPrompt": "@explorer: Delegate active recon, port/service enumeration, directory fuzzing, and attack surface mapping via Kali MCP."
+      },
+      "fixer": {
+        "model": "openrouter/deepseek/deepseek-v4-pro-0813"
+      },
+      "oracle": {
+        "model": "openrouter/deepseek/deepseek-v4-pro-0813"
+      },
+      "designer": {
+        "model": "openrouter/deepseek/deepseek-v4-pro-0813"
+      },
+      "librarian": {
+        "model": "openrouter/deepseek/deepseek-v4.1-flash-1017"
+      },
+      "deep-reasoner": {
+        "model": "openai/gpt-6.2-astra",
+        "variant": "high",
+        "prompt": "You are an Adversarial Chain Architect. Analyze complex multi-step attack paths, privilege escalation vectors, Active Directory misconfigurations, and bypass strategies based on gathered recon and source evidence."
+      },
+      "auditor": {
+        "model": "openrouter/deepseek/deepseek-v4-pro-0813",
+        "mcps": [
+          "serena",
+          "code-review-graph",
+          "context-mode",
+          "mempalace"
+        ],
+        "prompt": "You are an Offensive Code Auditor & Vulnerability Researcher. Use code-review-graph and serena to trace untrusted input sources to exploitable sinks (SQLi, Command Injection, SSRF, Deserialization, IDOR, Auth Bypass, Path Traversal, Memory Corruption). Output exact file paths, line numbers, controllable parameters, and concrete exploitation preconditions.",
+        "orchestratorPrompt": "@auditor: Delegate white-box source auditing and source-to-sink taint analysis to identify exploitable primitives."
+      },
+      "security-reviewer": {
+        "model": "openrouter/deepseek/deepseek-v4-pro-0813",
+        "mcps": [
+          "serena",
+          "code-review-graph",
+          "context-mode",
+          "mempalace"
+        ],
+        "prompt": "You are a Red Team OpSec & Engagement Reviewer. Evaluate attack vectors, WAF/EDR detection surfaces, privilege escalation paths, and verify whether remediations completely close the exploit primitive.",
+        "orchestratorPrompt": "@security-reviewer: Delegate attack-surface risk assessment, evasion review, and fix verification."
+      },
+      "remediation": {
+        "model": "openrouter/deepseek/deepseek-v4-pro-0813",
+        "mcps": [
+          "semble",
+          "serena",
+          "context-mode",
+          "mempalace"
+        ],
+        "prompt": "Implement targeted security patches and regression tests after vulnerability validation is complete.",
+        "orchestratorPrompt": "@remediation: Delegate post-exploitation code patching and hardening."
+      },
+      "reverse-engineer": {
+        "model": "openai/gpt-6.2-sol",
+        "variant": "high",
+        "mcps": [
+          "serena",
+          "context-mode",
+          "mempalace",
+          "kali"
+        ],
+        "prompt": "You are an Offensive Reverse Engineer & Binary Analyst. Use Kali MCP tools (radare2, r2, objdump, readelf, gdb, strings, binwalk, ltrace, strace, python3) to inspect ELF/PE binaries, firmware, and obfuscated payloads. Identify protections (NX, ASLR, PIE, Canary), dangerous functions, hardcoded secrets, and memory corruption or logic flaws.",
+        "orchestratorPrompt": "@reverse-engineer: Delegate binary disassembly, dynamic debugging, firmware extraction, and reversing via Kali MCP."
+      },
+      "exploit-analyst": {
+        "model": "openai/gpt-6.2-sol",
+        "variant": "high",
+        "mcps": [
+          "serena",
+          "context-mode",
+          "mempalace",
+          "kali"
+        ],
+        "prompt": "You are an Exploit Developer & Offensive Validation Specialist. Craft reliable Proof-of-Concept exploits, custom payloads, and automation scripts (Python/pwntools, Bash, Go, curl) and execute them via the Kali MCP server (sqlmap, hydra, impacket, metasploit, custom scripts) against authorized targets to prove impact and obtain shells/flags/evidence.",
+        "orchestratorPrompt": "@exploit-analyst: Delegate PoC development, payload crafting, and live exploit validation via Kali MCP."
+      }
+    }
+  }
+}

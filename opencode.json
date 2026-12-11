@@ -1,0 +1,91 @@
+{
+  "plugins": [
+    "oh-my-opencode-slim",
+    "context-mode",
+    "@alvarovfon/opencode-agent-monitor",
+    "opencode-agents-dashboard"
+  ],
+  "lsp": true,
+  "mcp": {
+    "servers": {
+      "semble": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "--from",
+          "semble[mcp]",
+          "semble"
+        ],
+        "timeout": 60000,
+        "protocol": "2026-07-28",
+        "codemode": true,
+        "disabled": false
+      },
+      "context-mode": {
+        "type": "local",
+        "command": [
+          "/usr/local/opt/node/bin/node",
+          "/Users/michele/.codex/harness/runtime/npm/node_modules/context-mode/server.mjs",
+          "--agent",
+          "opencode"
+        ],
+        "codemode": true,
+        "disabled": false
+      },
+      "serena": {
+        "type": "local",
+        "command": [
+          "serena",
+          "start-mcp-server",
+          "--context",
+          "ide",
+          "--project-from-cwd"
+        ],
+        "codemode": true,
+        "disabled": false,
+        "timeout": 60000
+      },
+      "code-review-graph": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "code-review-graph",
+          "serve"
+        ],
+        "codemode": true,
+        "disabled": false
+      },
+      "mempalace": {
+        "type": "local",
+        "command": [
+          "mempalace-light-mcp"
+        ],
+        "environment": {
+          "MEMPALACE_CONFIG_DIR": "{env:MEMPALACE_CONFIG_DIR}"
+        },
+        "codemode": true,
+        "disabled": false,
+        "timeout": 60000
+      },
+      "kali": {
+        "type": "local",
+        "command": [
+          "ssh",
+          "-T",
+          "-o",
+          "BatchMode=yes",
+          "root@kali.local",
+          "mcp-server"
+        ],
+        "timeout": 60000,
+        "codemode": true,
+        "disabled": false
+      }
+    }
+  },
+  "agents": {
+    "title": {
+      "model": "{env:OC_TITLE_MODEL}"
+    }
+  }
+}

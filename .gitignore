@@ -1,0 +1,19 @@
+node_modules/
+.env
+.env.*
+!.env.example
+auth.json
+credentials.json
+*.log
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+.DS_Store
+__pycache__/
+
+
+# Added by code-review-graph
+.code-review-graph/
+.tracing

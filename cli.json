@@ -1,0 +1,10 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "animations": true,
+  "session": {
+    "scrollbar": true
+  },
+  "tabs": {
+    "mode": "auto"
+  }
+}

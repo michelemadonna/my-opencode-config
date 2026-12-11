@@ -1,0 +1,38 @@
+{
+  "free": [
+    "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+    "openrouter/nvidia/nemotron-3.5-lightning:free",
+    "openrouter/nvidia/nemotron-3.5-lightning:free",
+    "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+    "openrouter/nvidia/nemotron-3.5-super-vl:free",
+    "openrouter/nvidia/nemotron-3.5-lightning:free",
+    "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free"
+  ],
+  "economy": [
+    "openai/gpt-5.6-luna",
+    "openrouter/deepseek/deepseek-v4.1-flash-1017",
+    "openrouter/deepseek/deepseek-v4.1-flash-1017",
+    "openrouter/deepseek/deepseek-v4-pro-0813",
+    "openrouter/deepseek/deepseek-v4-pro-0813",
+    "openrouter/deepseek/deepseek-v4.1-flash-1017",
+    "openai/gpt-6.2-sol"
+  ],
+  "code": [
+    "openai/gpt-6.1-terra",
+    "openrouter/deepseek/deepseek-v4.1-flash-1017",
+    "openrouter/deepseek/deepseek-v4-pro-0813",
+    "openai/gpt-6.1-terra",
+    "openai/gpt-5.6-luna",
+    "openrouter/deepseek/deepseek-v4.1-flash-1017",
+    "openai/gpt-6.2-sol"
+  ],
+  "cybersec": [
+    "openai/gpt-6.2-sol",
+    "openrouter/deepseek/deepseek-v4.1-flash-1017",
+    "openrouter/deepseek/deepseek-v4-pro-0813",
+    "openrouter/deepseek/deepseek-v4-pro-0813",
+    "openrouter/deepseek/deepseek-v4-pro-0813",
+    "openrouter/deepseek/deepseek-v4.1-flash-1017",
+    "openai/gpt-6.2-astra"
+  ]
+}
